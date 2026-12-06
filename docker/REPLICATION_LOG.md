@@ -4,23 +4,23 @@ year: 2024
 repo: EmilioOlivastri__IPC
 url: https://github.com/EmilioOlivastri/IPC
 commit: 96656a7
-paper: IPC: Incremental Probabilistic Consensus-based Consistent Set Maximization for SLAM Backends
+paper: "IPC: Incremental Probabilistic Consensus-based Consistent Set Maximization for SLAM Backends"
 languages: C++, Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/robust_baseline.cpp, docker/ate.py
 base_image: ubuntu:20.04
-gpu_required: no
-data: downloaded authors' 2D pose graphs + SE-Sync GT (README Google Drive folder, ~2 MB: INTEL, CSAIL, MIT, FR079, FRH, M3500)
+gpu_required: "no"
+data: "downloaded authors' 2D pose graphs + SE-Sync GT (README Google Drive folder, ~2 MB: INTEL, CSAIL, MIT, FR079, FRH, M3500)"
 demo: spoil INTEL/CSAIL/MIT/FR079 with 50%/100% vertigo outliers, run IPC (ipc_tester_2D) and g2o DCS/GM/Huber baselines, report precision/recall/F1/ATE/RPE/time
 run_command: docker build --progress=plain -t osrr/emilioolivastri__ipc:demo . && docker run --rm --cpus=3 --name osrr_ipc osrr/emilioolivastri__ipc:demo
 result: success
-result_detail: default demo PASS (IPC mean P=0.998 R=0.939 F1=0.967 over 8 cases); sweep 5 datasets x 20/60/100% x 2 seeds: IPC F1=0.945 vs g2o DCS 0.48 / GM 0.67 / Huber 0.63; ACTxC 0.008-0.056 s (paper 0.042-0.11 s); IPC ATE small on CSAIL/INTEL but large on FRH/MIT
+result_detail: "default demo PASS (IPC mean P=0.998 R=0.939 F1=0.967 over 8 cases); sweep 5 datasets x 20/60/100% x 2 seeds: IPC F1=0.945 vs g2o DCS 0.48 / GM 0.67 / Huber 0.63; ACTxC 0.008-0.056 s (paper 0.042-0.11 s); IPC ATE small on CSAIL/INTEL but large on FRH/MIT"
 fixes: CMakeLists hard-codes G2O_ROOT (rely on FindG2O /usr/local fallback); cs.h not found (CPATH=/usr/include/suitesparse); cfg/*.yaml lack s_factor/k_buddies/use_best_k_buddies/use_recovery keys required by readConfig (generated yaml); FR079.graph info matrix in TORO order (awk conversion); datasets via gdown
 image_size: 831 MB
 build_minutes: 4
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
