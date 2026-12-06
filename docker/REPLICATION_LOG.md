@@ -178,7 +178,8 @@ Comparison with the paper (Table I, averages over datasets):
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2024/repos/EmilioOlivastri__IPC
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/EmilioOlivastri__IPC.git
+cd EmilioOlivastri__IPC
 docker build --progress=plain -t osrr/emilioolivastri__ipc:demo .
 docker run --rm --cpus=3 --name osrr_ipc osrr/emilioolivastri__ipc:demo        # ~1 min, PASS/FAIL line
 # sweep used above (~16 min); results kept in ./out/summary.tsv
